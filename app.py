@@ -206,6 +206,7 @@ def register():
         db.session.commit()
         return jsonify(token=create_access_token(u.id), user=u.d()), 201
     except Exception:
+        app.logger.exception("register failed")
         db.session.rollback()
         return jsonify(error="حدث خطأ في التسجيل"), 500
 
@@ -220,6 +221,7 @@ def login():
         db.session.commit()
         return jsonify(token=create_access_token(u.id), user=u.d())
     except Exception:
+        app.logger.exception("login failed")
         db.session.rollback()
         return jsonify(error="حدث خطأ، حاول مرة أخرى"), 500
 
@@ -283,6 +285,7 @@ def create_room():
         db.session.commit()
         return jsonify(_room_payload(r, uid, mem)), 201  # FIX 4: full payload
     except Exception:
+        app.logger.exception("create_room failed")
         db.session.rollback()
         return jsonify(error="فشل إنشاء الغرفة، حاول مرة أخرى"), 500
 
@@ -301,6 +304,7 @@ def join_by_code():
             db.session.commit()
         return jsonify(room=_room_payload(r, uid, ex))
     except Exception:
+        app.logger.exception("join_by_code failed")
         db.session.rollback()
         return jsonify(error="فشل الانضمام، حاول مرة أخرى"), 500
 
@@ -325,6 +329,7 @@ def start_dm(username):
         m = Member.query.filter_by(room_id=r.id, user_id=uid).first()
         return jsonify(_room_payload(r, uid, m))
     except Exception:
+        app.logger.exception("start_dm failed")
         db.session.rollback()
         return jsonify(error="فشل بدء المحادثة"), 500
 

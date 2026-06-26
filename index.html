@@ -1017,7 +1017,7 @@ async function api(path, opts = {}) {
   const res  = await fetch(API + path, opts);
   let data   = {};
   try { data = await res.json(); } catch(e) {}
-  if(!res.ok) throw new Error(data.error || 'حدث خطأ');
+  if(!res.ok) throw new Error(data.error || data.msg || ('حدث خطأ (' + res.status + ')'));
   return data;
 }
 
